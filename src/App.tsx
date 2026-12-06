@@ -10,6 +10,7 @@ import { FullMenuSection } from './components/FullMenuSection';
 import { FridayPromoAndCatering } from './components/FridayPromoAndCatering';
 import { ClientMarquee } from './components/ClientMarquee';
 import { GalleryShowcase } from './components/GalleryShowcase';
+import { PromoVideoShowcase } from './components/PromoVideoShowcase';
 import { LocationAndHours } from './components/LocationAndHours';
 import { Footer } from './components/Footer';
 import { OrderDock } from './components/OrderDock';
@@ -143,6 +144,7 @@ export function App() {
         <FridayPromoAndCatering />
         <ClientMarquee />
         <GalleryShowcase />
+        <PromoVideoShowcase />
         <LocationAndHours />
       </main>
       <Footer />
