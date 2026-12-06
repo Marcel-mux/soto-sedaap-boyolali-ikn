@@ -196,6 +196,16 @@ export function Hero25D() {
     };
   }, []);
 
+  const handleDishHop = (e: React.MouseEvent<HTMLDivElement>) => {
+    const inner = e.currentTarget.firstElementChild;
+    if (!inner) return;
+    gsap.fromTo(
+      inner,
+      { scale: 0.88, rotate: -8 },
+      { scale: 1, rotate: 0, duration: 0.65, ease: 'elastic.out(1.1, 0.45)', clearProps: 'transform' }
+    );
+  };
+
   return (
     <section
       id="top"
@@ -354,11 +364,12 @@ export function Hero25D() {
             {/* Layer 2: Soto Ayam */}
             <div
               data-hero-dish
+              onClick={handleDishHop}
               ref={(el) => {
                 layerRefs.current[2] = el;
               }}
               style={{ transform: 'translate3d(0,0,30px)' }}
-              className="absolute -left-2 top-2 sm:-left-6 sm:top-4 w-32 sm:w-44"
+              className="absolute -left-2 top-2 sm:-left-6 sm:top-4 w-32 sm:w-44 cursor-pointer"
             >
               <div className="animate-float-reverse">
                 <img
@@ -375,11 +386,12 @@ export function Hero25D() {
             {/* Layer 3: Centerpiece Soto Sapi */}
             <div
               data-hero-dish
+              onClick={handleDishHop}
               ref={(el) => {
                 layerRefs.current[3] = el;
               }}
               style={{ transform: 'translate(-50%, -50%) translate3d(0,0,72px)' }}
-              className="absolute left-1/2 top-1/2 w-56 sm:w-72"
+              className="absolute left-1/2 top-1/2 w-56 sm:w-72 cursor-pointer"
             >
               <div className="animate-float-slow">
                 <img
@@ -393,11 +405,12 @@ export function Hero25D() {
             {/* Layer 4: Sate Paru */}
             <div
               data-hero-dish
+              onClick={handleDishHop}
               ref={(el) => {
                 layerRefs.current[4] = el;
               }}
               style={{ transform: 'translate3d(0,0,52px)' }}
-              className="absolute -right-2 top-8 sm:-right-4 sm:top-10 w-24 sm:w-32"
+              className="absolute -right-2 top-8 sm:-right-4 sm:top-10 w-24 sm:w-32 cursor-pointer"
             >
               <div className="animate-float-slow">
                 <img
@@ -411,11 +424,12 @@ export function Hero25D() {
             {/* Layer 5: Sate Telur Puyuh */}
             <div
               data-hero-dish
+              onClick={handleDishHop}
               ref={(el) => {
                 layerRefs.current[5] = el;
               }}
               style={{ transform: 'translate3d(0,0,88px)' }}
-              className="absolute bottom-4 left-2 sm:bottom-6 sm:left-2 w-24 sm:w-30"
+              className="absolute bottom-4 left-2 sm:bottom-6 sm:left-2 w-24 sm:w-30 cursor-pointer"
             >
               <div className="animate-float-reverse">
                 <img
@@ -429,11 +443,12 @@ export function Hero25D() {
             {/* Layer 6: Gorengan */}
             <div
               data-hero-dish
+              onClick={handleDishHop}
               ref={(el) => {
                 layerRefs.current[6] = el;
               }}
               style={{ transform: 'translate3d(0,0,96px)' }}
-              className="absolute bottom-2 right-2 sm:bottom-4 sm:right-2 w-24 sm:w-30"
+              className="absolute bottom-2 right-2 sm:bottom-4 sm:right-2 w-24 sm:w-30 cursor-pointer"
             >
               <div className="animate-float-slow">
                 <img

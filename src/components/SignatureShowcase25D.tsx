@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import { FULL_MENU, SIGNATURE_SHOWCASE } from '../data/outlet';
 import { Tilt25DCard } from './Tilt25DCard';
@@ -8,6 +9,20 @@ interface SignatureShowcase25DProps {
 }
 
 export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25DProps) {
+  const [poppedCard, setPoppedCard] = useState<Record<string, number>>({});
+  const [plusOneTick, setPlusOneTick] = useState<Record<string, number>>({});
+
+  const triggerDishPop = (id: string) => {
+    setPoppedCard((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+
+  const handleAddWithEffect = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    onAdd(id);
+    triggerDishPop(id);
+    setPlusOneTick((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+
   return (
     <section id="unggulan" className="relative bg-[#fff8ec] py-20 sm:py-24">
       <div className="bg-dots-warm pointer-events-none absolute inset-0 opacity-75" />
@@ -33,7 +48,7 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
             </h2>
           </div>
           <p data-reveal-text className="max-w-md text-sm sm:text-base text-[#785549]">
-            Arahkan kursor ke tiap kartu untuk efek 2.5D. Klik tombol{' '}
+            Arahkan kursor atau klik tiap kartu untuk efek 2.5D. Tekan{' '}
             <strong className="text-[#b91111]">+ Tambah</strong> untuk langsung menyusun pesanan WhatsApp.
           </p>
         </div>
@@ -45,12 +60,15 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
           {SIGNATURE_SHOWCASE.map((item) => {
             const menuEntry = FULL_MENU.find((m) => m.id === item.id);
             const qty = quantities[item.id] ?? 0;
+            const popKey = poppedCard[item.id] ?? 0;
+            const plusKey = plusOneTick[item.id] ?? 0;
 
             return (
               <div key={item.id} data-reveal-card className="h-full">
                 <Tilt25DCard
                   maxTilt={10}
-                  className={`group rounded-3xl bg-gradient-to-br ${item.bgGradient} p-5 text-white card-25d-strong border-2 border-white/20`}
+                  onCardClick={() => triggerDishPop(item.id)}
+                  className={`group cursor-pointer rounded-3xl bg-gradient-to-br ${item.bgGradient} p-5 text-white card-25d-strong border-2 border-white/20`}
                 >
                   <div className="preserve-3d flex h-full flex-col justify-between gap-4">
                     {/* Top Badge + Price */}
@@ -72,11 +90,22 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                         className="absolute inset-2 rounded-full border-2 border-dashed border-[#facc15]/55 transition-transform duration-700 ease-out group-hover:rotate-45"
                       />
                       <img
+                        key={`img-${popKey}`}
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
-                        className="h-40 w-40 rounded-full object-cover drop-shadow-[0_20px_24px_rgba(0,0,0,0.5)] ring-4 ring-[#fff8ec]/85 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-rotate-3"
+                        className={`h-40 w-40 rounded-full object-cover drop-shadow-[0_20px_24px_rgba(0,0,0,0.5)] ring-4 ring-[#fff8ec]/85 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-rotate-3 ${
+                          popKey > 0 ? 'animate-dish-pop' : ''
+                        }`}
                       />
+                      {plusKey > 0 && (
+                        <span
+                          key={`plus-${plusKey}`}
+                          className="animate-float-plus pointer-events-none absolute -top-1 right-2 rounded-full bg-[#facc15] px-2.5 py-0.5 font-display text-xs font-extrabold text-[#7f0909] shadow-md"
+                        >
+                          +1 🍲
+                        </span>
+                      )}
                     </div>
 
                     {/* Title & Copy */}
@@ -97,11 +126,13 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                       {menuEntry && (
                         <button
                           type="button"
-                          onClick={() => onAdd(menuEntry.id)}
+                          onClick={(e) => handleAddWithEffect(menuEntry.id, e)}
                           className="btn-3d-gold flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold cursor-pointer"
                         >
                           <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
-                          <span>{qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}</span>
+                          <span key={`qty-${qty}`} className={qty > 0 ? 'animate-qty-bump inline-block' : ''}>
+                            {qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}
+                          </span>
                         </button>
                       )}
                     </div>
@@ -115,7 +146,8 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
           <div data-reveal-card className="h-full">
             <Tilt25DCard
               maxTilt={8}
-              className="group rounded-3xl bg-gradient-to-br from-[#facc15] via-[#fbbf24] to-[#f59e0b] p-5 text-[#3b1a13] card-25d-strong border-2 border-[#7f0909]/20"
+              onCardClick={() => triggerDishPop('tengkleng-cta')}
+              className="group cursor-pointer rounded-3xl bg-gradient-to-br from-[#facc15] via-[#fbbf24] to-[#f59e0b] p-5 text-[#3b1a13] card-25d-strong border-2 border-[#7f0909]/20"
             >
               <div className="preserve-3d flex h-full flex-col justify-between gap-4">
                 <div className="depth-mid flex items-center justify-between">
@@ -128,7 +160,12 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                 </div>
 
                 <div className="depth-pop relative mx-auto my-2 flex h-44 w-44 items-center justify-center">
-                  <div className="flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 border-dashed border-[#7f0909]/50 bg-[#fff8ec] p-4 text-center shadow-[0_18px_28px_rgba(127,9,9,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:rotate-3">
+                  <div
+                    key={`tengkleng-${poppedCard['tengkleng-cta'] ?? 0}`}
+                    className={`flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 border-dashed border-[#7f0909]/50 bg-[#fff8ec] p-4 text-center shadow-[0_18px_28px_rgba(127,9,9,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:rotate-3 ${
+                      (poppedCard['tengkleng-cta'] ?? 0) > 0 ? 'animate-dish-pop' : ''
+                    }`}
+                  >
                     <span className="text-4xl">🍖</span>
                     <span className="mt-1 font-display text-lg font-bold text-[#7f0909]">
                       Tengkleng
@@ -151,6 +188,7 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                 <div className="depth-front pt-1">
                   <a
                     href="#daftar-menu"
+                    onClick={(e) => e.stopPropagation()}
                     className="btn-3d-red flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold"
                   >
                     Buka Daftar Lengkap ↓

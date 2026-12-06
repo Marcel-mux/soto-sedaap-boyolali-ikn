@@ -266,6 +266,75 @@
   animation: twinkleStar 2.6s ease-in-out infinite;
 }
 
+@keyframes cardRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes dishClickPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.16) rotate(-7deg) translateY(-6px);
+  }
+  65% {
+    transform: scale(0.95) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes floatPlusOne {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.95);
+  }
+}
+
+@keyframes qtyBump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-card-ripple {
+  animation: cardRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dish-pop {
+  animation: dishClickPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-float-plus {
+  animation: floatPlusOne 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-qty-bump {
+  animation: qtyBump 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-reverse,
@@ -276,7 +345,11 @@
   .animate-slide-dock,
   .animate-cheerful-badge,
   .animate-shine-sweep,
-  .animate-twinkle-star {
+  .animate-twinkle-star,
+  .animate-card-ripple,
+  .animate-dish-pop,
+  .animate-float-plus,
+  .animate-qty-bump {
     animation: none !important;
   }
 }

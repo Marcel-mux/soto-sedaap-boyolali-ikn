@@ -59,6 +59,8 @@ function CategoryEmoji({ item }: { item: MenuItem }) {
 export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSectionProps) {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [query, setQuery] = useState('');
+  const [popTick, setPopTick] = useState<Record<string, number>>({});
+  const [plusTick, setPlusTick] = useState<Record<string, number>>({});
   const gridRef = useRef<HTMLDivElement | null>(null);
   const hasInteractedRef = useRef(false);
 
@@ -101,6 +103,23 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
     return () => ctx.revert();
   }, [activeTab, query]);
 
+  const triggerPop = (id: string) => {
+    setPopTick((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+
+  const handleAddItem = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    onAdd(id);
+    triggerPop(id);
+    setPlusTick((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+
+  const handleRemoveItem = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    onRemove(id);
+    triggerPop(id);
+  };
+
   return (
     <section id="daftar-menu" className="relative bg-[#fffdf7] py-20 sm:py-24 border-t-4 border-[#facc15]/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -115,7 +134,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
             Pilih Soto, Sate & Minuman Favoritmu
           </h2>
           <p data-reveal-text className="text-sm sm:text-base text-[#785549]">
-            Harga sesuai papan menu resmi Soto Sedaap Boyolali Ibu Widodo. Pilih porsi di bawah untuk langsung kirim pesanan via WhatsApp.
+            Harga sesuai papan menu resmi Soto Sedaap Boyolali Ibu Widodo. Klik kartu atau tombol tambah untuk langsung menyusun pesanan WhatsApp.
           </p>
         </div>
 
@@ -133,7 +152,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                     hasInteractedRef.current = true;
                     setActiveTab(tab.id);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                  className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer ${
                     isActive
                       ? `${tab.color} shadow-[0_4px_0_rgba(59,26,19,0.28)] -translate-y-0.5 scale-[1.02]`
                       : 'border-2 border-[#f3e4d0] bg-white text-[#3b1a13] hover:border-[#facc15] hover:-translate-y-0.5'
@@ -189,17 +208,35 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
             {filtered.map((item) => {
               const accent = ACCENT_MAP[item.accentColor];
               const qty = quantities[item.id] ?? 0;
+              const pKey = popTick[item.id] ?? 0;
+              const plusKey = plusTick[item.id] ?? 0;
 
               return (
                 <div key={item.id} data-reveal-card data-menu-card className="h-full">
                   <Tilt25DCard
                     maxTilt={6}
-                    glowColor="rgba(250, 204, 21, 0.22)"
-                    className={`group rounded-3xl border-2 bg-white p-4 sm:p-5 card-25d ${accent.border}`}
+                    glowColor="rgba(250, 204, 21, 0.24)"
+                    onCardClick={() => {
+                      onAdd(item.id);
+                      triggerPop(item.id);
+                      setPlusTick((prev) => ({ ...prev, [item.id]: (prev[item.id] ?? 0) + 1 }));
+                    }}
+                    className={`group cursor-pointer rounded-3xl border-2 bg-white p-4 sm:p-5 card-25d ${accent.border} ${
+                      qty > 0 ? 'ring-2 ring-[#facc15]/80' : ''
+                    }`}
                   >
-                    <div className="preserve-3d flex h-full items-center gap-4">
+                    <div className="preserve-3d relative flex h-full items-center gap-4">
+                      {plusKey > 0 && (
+                        <span
+                          key={`float-${plusKey}`}
+                          className="animate-float-plus pointer-events-none absolute -top-2 right-2 z-20 rounded-full bg-[#facc15] px-2.5 py-0.5 font-display text-xs font-extrabold text-[#7f0909] shadow-md"
+                        >
+                          +1!
+                        </span>
+                      )}
+
                       {/* Dish Thumbnail or Colorful Emblem */}
-                      <div className="depth-front shrink-0">
+                      <div key={`thumb-${pKey}`} className={`depth-front shrink-0 ${pKey > 0 ? 'animate-dish-pop' : ''}`}>
                         {item.image ? (
                           <img
                             src={item.image}
@@ -244,7 +281,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                           {qty === 0 ? (
                             <button
                               type="button"
-                              onClick={() => onAdd(item.id)}
+                              onClick={(e) => handleAddItem(item.id, e)}
                               className="inline-flex items-center gap-1 rounded-xl bg-[#fff8ec] border-2 border-[#facc15] px-3 py-1.5 text-xs font-extrabold text-[#7f0909] transition-all duration-200 hover:bg-[#facc15] hover:scale-105 active:scale-95 cursor-pointer"
                             >
                               <Plus className="h-3.5 w-3.5" />
@@ -255,18 +292,21 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                               <button
                                 type="button"
                                 aria-label={`Kurangi ${item.name}`}
-                                onClick={() => onRemove(item.id)}
+                                onClick={(e) => handleRemoveItem(item.id, e)}
                                 className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/15 transition-transform active:scale-90 hover:bg-white/25 cursor-pointer"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span className="min-w-[1.25rem] text-center font-mono-tech text-xs font-bold">
+                              <span
+                                key={`qty-${qty}`}
+                                className="animate-qty-bump min-w-[1.25rem] text-center font-mono-tech text-xs font-bold"
+                              >
                                 {qty}
                               </span>
                               <button
                                 type="button"
                                 aria-label={`Tambah ${item.name}`}
-                                onClick={() => onAdd(item.id)}
+                                onClick={(e) => handleAddItem(item.id, e)}
                                 className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#facc15] text-[#451a03] transition-transform active:scale-90 hover:bg-[#fde047] cursor-pointer"
                               >
                                 <Plus className="h-3.5 w-3.5" />

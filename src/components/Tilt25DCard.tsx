@@ -1,10 +1,17 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
 interface Tilt25DCardProps {
   children: ReactNode;
   className?: string;
   maxTilt?: number;
   glowColor?: string;
+  onCardClick?: () => void;
+}
+
+interface Ripple {
+  id: number;
+  x: number;
+  y: number;
 }
 
 export function Tilt25DCard({
@@ -12,12 +19,15 @@ export function Tilt25DCard({
   className = '',
   maxTilt = 9,
   glowColor = 'rgba(250, 204, 21, 0.28)',
+  onCardClick,
 }: Tilt25DCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const spotRef = useRef<HTMLDivElement | null>(null);
   const targetRef = useRef({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 50, opacity: 0 });
   const currentRef = useRef({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 50, opacity: 0 });
   const rafRef = useRef<number | null>(null);
+  const [ripples, setRipples] = useState<Ripple[]>([]);
+  const rippleIdRef = useRef(0);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,12 +38,12 @@ export function Tilt25DCard({
     const step = () => {
       const t = targetRef.current;
       const c = currentRef.current;
-      c.rx = lerp(c.rx, t.rx, 0.14);
-      c.ry = lerp(c.ry, t.ry, 0.14);
-      c.scale = lerp(c.scale, t.scale, 0.14);
+      c.rx = lerp(c.rx, t.rx, 0.16);
+      c.ry = lerp(c.ry, t.ry, 0.16);
+      c.scale = lerp(c.scale, t.scale, 0.22);
       c.sx = lerp(c.sx, t.sx, 0.18);
       c.sy = lerp(c.sy, t.sy, 0.18);
-      c.opacity = lerp(c.opacity, t.opacity, 0.14);
+      c.opacity = lerp(c.opacity, t.opacity, 0.16);
 
       if (cardRef.current) {
         cardRef.current.style.transform = `rotateX(${c.rx.toFixed(3)}deg) rotateY(${c.ry.toFixed(3)}deg) scale3d(${c.scale.toFixed(4)},${c.scale.toFixed(4)},1)`;
@@ -81,6 +91,31 @@ export function Tilt25DCard({
       kick();
     };
 
+    const onDown = (e: PointerEvent) => {
+      const rect = node.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      const id = ++rippleIdRef.current;
+      setRipples((prev) => [...prev.slice(-2), { id, x, y }]);
+      setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 600);
+
+      targetRef.current = {
+        ...targetRef.current,
+        scale: 0.968,
+      };
+      kick();
+    };
+
+    const onUp = (e: PointerEvent) => {
+      targetRef.current = {
+        ...targetRef.current,
+        scale: e.pointerType === 'mouse' ? 1.028 : 1,
+      };
+      kick();
+    };
+
     const onLeave = () => {
       targetRef.current = {
         ...targetRef.current,
@@ -93,10 +128,16 @@ export function Tilt25DCard({
     };
 
     node.addEventListener('pointermove', onMove, { passive: true });
+    node.addEventListener('pointerdown', onDown, { passive: true });
+    node.addEventListener('pointerup', onUp, { passive: true });
+    node.addEventListener('pointercancel', onLeave, { passive: true });
     node.addEventListener('pointerleave', onLeave, { passive: true });
 
     return () => {
       node.removeEventListener('pointermove', onMove);
+      node.removeEventListener('pointerdown', onDown);
+      node.removeEventListener('pointerup', onUp);
+      node.removeEventListener('pointercancel', onLeave);
       node.removeEventListener('pointerleave', onLeave);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
@@ -106,6 +147,7 @@ export function Tilt25DCard({
     <div className="stage-3d h-full">
       <div
         ref={cardRef}
+        onClick={onCardClick}
         className={`preserve-3d relative h-full will-change-transform transition-[box-shadow,border-color] duration-300 ease-out ${className}`}
       >
         <div
@@ -113,6 +155,18 @@ export function Tilt25DCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          {ripples.map((r) => (
+            <span
+              key={r.id}
+              style={{ left: `${r.x}%`, top: `${r.y}%` }}
+              className="animate-card-ripple absolute h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.52)_0%,rgba(255,255,255,0.2)_45%,transparent_72%)]"
+            />
+          ))}
+        </div>
         {children}
       </div>
     </div>
