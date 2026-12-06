@@ -419,3 +419,78 @@ export const CLIENT_PARTNERS: ClientPartner[] = [
     accentBorder: 'hover:border-[#0284c7]',
   },
 ];
+
+export interface GalleryPhoto {
+  id: string;
+  number: number;
+  src: string;
+  title: string;
+  caption: string;
+  tag: string;
+  featured?: boolean;
+  objectPosition?: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'gallery-5',
+    number: 5,
+    src: '/images/gallery/gallery-5.jpg',
+    title: 'Kunjungan Kepala Otorita IKN',
+    caption:
+      'Momen spesial bersama Bapak Kepala Otorita IKN, Dr. (H.C.) Ir. H. M. Basuki Hadimuljono, M.Sc., Ph.D. di Outlet Soto Sedaap Boyolali Ibu Widodo, Bukit Raya, Sepaku.',
+    tag: 'Kepala Otorita IKN',
+    featured: true,
+    objectPosition: 'object-[50%_20%]',
+  },
+  {
+    id: 'gallery-1',
+    number: 1,
+    src: '/images/gallery/gallery-1.jpg',
+    title: 'Persiapan Rombongan & Catering',
+    caption:
+      'Deretan mangkuk soto hangat siap siram kuah kaldu bening di etalase depan outlet Jl. Negara, Bukit Raya, Sepaku.',
+    tag: 'Dapur Depan',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'gallery-2',
+    number: 2,
+    src: '/images/gallery/gallery-2.jpg',
+    title: 'Puluhan Porsi Siap Saji',
+    caption:
+      'Soto Daging Sapi & Soto Ayam Kampung diracik segar per mangkuk untuk melayani pesanan rombongan makan siang di IKN.',
+    tag: 'Pesanan Rombongan',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'gallery-3',
+    number: 3,
+    src: '/images/gallery/gallery-3.jpg',
+    title: 'Racikan Bumbu & Daging Segar',
+    caption:
+      'Stok mangkuk tertata rapi dengan isian daging pilihan, tauge segar, seledri, dan taburan bawang goreng renyah.',
+    tag: 'Kualitas Terjaga',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'gallery-4',
+    number: 4,
+    src: '/images/gallery/gallery-4.jpg',
+    title: 'Suasana Ramai Jam Makan Siang',
+    caption:
+      'Para pekerja & tim proyek IKN menikmati semangkuk soto hangat di ruang makan bernuansa merah-kuning khas Boyolali.',
+    tag: 'Dine-In Sepaku',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'gallery-6',
+    number: 6,
+    src: '/images/gallery/gallery-6.jpg',
+    title: 'Ruang Makan Luas & Nyaman',
+    caption:
+      'Area makan bersih, sejuk, dan siap menampung rombongan keluarga maupun rekan kerja proyek di kawasan IKN.',
+    tag: 'Outlet Bukit Raya',
+    objectPosition: 'object-center',
+  },
+];

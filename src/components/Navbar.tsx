@@ -105,6 +105,9 @@ export function Navbar({ totalItems, onOpenCart }: NavbarProps) {
           <a href="#promo-catering" className="hover:text-[#facc15] transition-colors">
             Promo & Catering
           </a>
+          <a href="#galeri" className="hover:text-[#facc15] transition-colors">
+            Galeri
+          </a>
           <a href="#lokasi" className="inline-flex items-center gap-1 hover:text-[#facc15] transition-colors">
             <MapPin className="h-3.5 w-3.5" />
             Lokasi IKN

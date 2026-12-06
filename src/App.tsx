@@ -9,6 +9,7 @@ import { SignatureShowcase25D } from './components/SignatureShowcase25D';
 import { FullMenuSection } from './components/FullMenuSection';
 import { FridayPromoAndCatering } from './components/FridayPromoAndCatering';
 import { ClientMarquee } from './components/ClientMarquee';
+import { GalleryShowcase } from './components/GalleryShowcase';
 import { LocationAndHours } from './components/LocationAndHours';
 import { Footer } from './components/Footer';
 import { OrderDock } from './components/OrderDock';
@@ -141,6 +142,7 @@ export function App() {
         />
         <FridayPromoAndCatering />
         <ClientMarquee />
+        <GalleryShowcase />
         <LocationAndHours />
       </main>
       <Footer />

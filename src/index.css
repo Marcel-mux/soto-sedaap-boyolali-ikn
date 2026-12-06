@@ -186,6 +186,29 @@
   animation-play-state: paused;
 }
 
+.animate-marquee-gallery {
+  animation: marqueeTrack 38s linear infinite;
+}
+
+.animate-marquee-gallery:hover {
+  animation-play-state: paused;
+}
+
+@keyframes galleryRiseUp {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-gallery-rise {
+  animation: galleryRiseUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-spin-slow {
   animation: spinSlow 28s linear infinite;
 }
@@ -348,6 +371,8 @@
   .animate-float-reverse,
   .animate-marquee,
   .animate-marquee-clients,
+  .animate-marquee-gallery,
+  .animate-gallery-rise,
   .animate-spin-slow,
   .animate-fade-in,
   .animate-pop-in,
