@@ -380,3 +380,42 @@ export const FULL_MENU: MenuItem[] = [
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString('id-ID')}`;
 }
+
+export interface ClientPartner {
+  id: string;
+  name: string;
+  shortName: string;
+  logo: string;
+  accentBorder: string;
+}
+
+export const CLIENT_PARTNERS: ClientPartner[] = [
+  {
+    id: 'waskita',
+    name: 'PT Waskita Karya (Persero) Tbk',
+    shortName: 'Waskita Karya',
+    logo: '/images/clients/waskita.png',
+    accentBorder: 'hover:border-[#1e3a8a]',
+  },
+  {
+    id: 'pp',
+    name: 'PT PP (Persero) Tbk',
+    shortName: 'PT PP',
+    logo: '/images/clients/pp.png',
+    accentBorder: 'hover:border-[#1d4ed8]',
+  },
+  {
+    id: 'hutama-karya',
+    name: 'PT Hutama Karya (Persero)',
+    shortName: 'Hutama Karya',
+    logo: '/images/clients/hutama-karya.png',
+    accentBorder: 'hover:border-[#dc2626]',
+  },
+  {
+    id: 'wika',
+    name: 'PT Wijaya Karya (Persero) Tbk',
+    shortName: 'WIKA',
+    logo: '/images/clients/wika.png',
+    accentBorder: 'hover:border-[#0284c7]',
+  },
+];

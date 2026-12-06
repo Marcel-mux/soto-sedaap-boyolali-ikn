@@ -178,6 +178,14 @@
   animation-play-state: paused;
 }
 
+.animate-marquee-clients {
+  animation: marqueeTrack 30s linear infinite;
+}
+
+.animate-marquee-clients:hover {
+  animation-play-state: paused;
+}
+
 .animate-spin-slow {
   animation: spinSlow 28s linear infinite;
 }
@@ -339,6 +347,7 @@
   .animate-float-slow,
   .animate-float-reverse,
   .animate-marquee,
+  .animate-marquee-clients,
   .animate-spin-slow,
   .animate-fade-in,
   .animate-pop-in,

@@ -8,6 +8,7 @@ import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { SignatureShowcase25D } from './components/SignatureShowcase25D';
 import { FullMenuSection } from './components/FullMenuSection';
 import { FridayPromoAndCatering } from './components/FridayPromoAndCatering';
+import { ClientMarquee } from './components/ClientMarquee';
 import { LocationAndHours } from './components/LocationAndHours';
 import { Footer } from './components/Footer';
 import { OrderDock } from './components/OrderDock';
@@ -139,6 +140,7 @@ export function App() {
           onRemove={handleRemove}
         />
         <FridayPromoAndCatering />
+        <ClientMarquee />
         <LocationAndHours />
       </main>
       <Footer />
