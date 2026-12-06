@@ -1,4 +1,4 @@
-import { Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle, Music2 } from 'lucide-react';
 import { OUTLET_INFO } from '../data/outlet';
 import { BrandLogoBadge } from './BrandLogoBadge';
 
@@ -29,22 +29,31 @@ export function Footer() {
               className="btn-3d-gold inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp
+              {OUTLET_INFO.whatsappDisplay}
             </a>
             <a
               href={OUTLET_INFO.instagramUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#facc15]/50 bg-[#5c0606] px-4 py-2.5 text-xs font-bold text-[#fde68a] hover:bg-[#450a0a]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#facc15]/50 bg-[#5c0606] px-4 py-2.5 text-xs font-bold text-[#fde68a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#450a0a]"
             >
               <Instagram className="h-4 w-4" />
               {OUTLET_INFO.instagramHandle}
             </a>
             <a
+              href={OUTLET_INFO.tiktokUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#facc15]/50 bg-[#5c0606] px-4 py-2.5 text-xs font-bold text-[#fde68a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#450a0a]"
+            >
+              <Music2 className="h-4 w-4" />
+              {OUTLET_INFO.tiktokHandle}
+            </a>
+            <a
               href={OUTLET_INFO.mapsSearchUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
             >
               <MapPin className="h-4 w-4 text-[#facc15]" />
               Google Maps

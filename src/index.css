@@ -182,11 +182,57 @@
   animation: spinSlow 28s linear infinite;
 }
 
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popInSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUpDock {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popInSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-dock {
+  animation: slideUpDock 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-reverse,
   .animate-marquee,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-fade-in,
+  .animate-pop-in,
+  .animate-slide-dock {
     animation: none !important;
   }
 }

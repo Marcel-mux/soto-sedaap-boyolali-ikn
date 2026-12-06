@@ -16,13 +16,13 @@ export function FridayPromoAndCatering() {
       className="relative overflow-hidden bg-gradient-to-b from-[#fff8ec] via-[#fef2f2] to-[#fff8ec] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div data-reveal-grid className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Card 1: FREE Es Teh Manis Setiap Hari Jumat */}
-          <div className="lg:col-span-6">
+          <div data-reveal-card className="lg:col-span-6">
             <Tilt25DCard
               maxTilt={8}
               glowColor="rgba(255, 255, 255, 0.35)"
-              className="rounded-[2rem] border-4 border-[#65a30d] bg-gradient-to-br from-[#facc15] via-[#fde047] to-[#bef264] p-7 sm:p-9 text-[#3b1a13] card-25d-strong"
+              className="group rounded-[2rem] border-4 border-[#65a30d] bg-gradient-to-br from-[#facc15] via-[#fde047] to-[#bef264] p-7 sm:p-9 text-[#3b1a13] card-25d-strong"
             >
               <div className="preserve-3d flex h-full flex-col justify-between gap-6">
                 <div className="depth-mid flex items-center justify-between gap-3">
@@ -36,7 +36,7 @@ export function FridayPromoAndCatering() {
                 </div>
 
                 <div className="depth-front space-y-3">
-                  <div className="inline-flex items-center gap-2 rounded-2xl bg-[#b91111] px-4 py-1.5 font-display text-sm font-bold text-[#facc15] shadow-[0_4px_0_#7f0909] -rotate-1">
+                  <div className="inline-flex items-center gap-2 rounded-2xl bg-[#b91111] px-4 py-1.5 font-display text-sm font-bold text-[#facc15] shadow-[0_4px_0_#7f0909] -rotate-1 transition-transform duration-300 group-hover:rotate-0">
                     <Gift className="h-4 w-4" />
                     FREE
                   </div>
@@ -52,9 +52,9 @@ export function FridayPromoAndCatering() {
                   </p>
                 </div>
 
-                <div className="depth-pop flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/75 p-4 backdrop-blur-sm border border-white">
+                <div className="depth-pop flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/75 p-4 backdrop-blur-sm border border-white transition-transform duration-300 group-hover:scale-[1.01]">
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl">🧋</span>
+                    <span className="text-3xl transition-transform duration-500 group-hover:rotate-12">🧋</span>
                     <div className="text-xs leading-snug text-[#3b1a13]">
                       <div className="font-extrabold">Berlaku Setiap Jumat</div>
                       <div className="text-[#785549]">Khusus makan di tempat (selama persediaan ada)</div>
@@ -72,11 +72,11 @@ export function FridayPromoAndCatering() {
           </div>
 
           {/* Card 2: Menerima Catering IKN */}
-          <div className="lg:col-span-6">
+          <div data-reveal-card className="lg:col-span-6">
             <Tilt25DCard
               maxTilt={8}
               glowColor="rgba(250, 204, 21, 0.28)"
-              className="rounded-[2rem] border-4 border-[#facc15] bg-gradient-to-br from-[#b91111] via-[#991b1b] to-[#7f0909] p-7 sm:p-9 text-white card-25d-strong"
+              className="group rounded-[2rem] border-4 border-[#facc15] bg-gradient-to-br from-[#b91111] via-[#991b1b] to-[#7f0909] p-7 sm:p-9 text-white card-25d-strong"
             >
               <div className="preserve-3d flex h-full flex-col justify-between gap-6">
                 <div className="depth-mid flex items-center justify-between gap-3">
@@ -100,10 +100,18 @@ export function FridayPromoAndCatering() {
                   </p>
 
                   <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs font-bold text-[#fde68a]">
-                    <div className="rounded-xl bg-black/20 px-3 py-2">🍲 Paket Soto Box / Prasmanan</div>
-                    <div className="rounded-xl bg-black/20 px-3 py-2">🍖 Paket Tengkleng & Sate</div>
-                    <div className="rounded-xl bg-black/20 px-3 py-2">🥟 Snack Sosis Solo & Tahu Bakso</div>
-                    <div className="rounded-xl bg-black/20 px-3 py-2">⏱️ Siap Antar Area Sepaku</div>
+                    <div className="rounded-xl bg-black/20 px-3 py-2 transition-colors duration-300 hover:bg-black/30">
+                      🍲 Paket Soto Box / Prasmanan
+                    </div>
+                    <div className="rounded-xl bg-black/20 px-3 py-2 transition-colors duration-300 hover:bg-black/30">
+                      🍖 Paket Tengkleng & Sate
+                    </div>
+                    <div className="rounded-xl bg-black/20 px-3 py-2 transition-colors duration-300 hover:bg-black/30">
+                      🥟 Snack Sosis Solo & Tahu Bakso
+                    </div>
+                    <div className="rounded-xl bg-black/20 px-3 py-2 transition-colors duration-300 hover:bg-black/30">
+                      ⏱️ Siap Antar Area Sepaku
+                    </div>
                   </div>
                 </div>
 
@@ -120,7 +128,7 @@ export function FridayPromoAndCatering() {
                   <button
                     type="button"
                     onClick={() => setShowBoardModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-white/35 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/20 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-white/35 bg-white/10 px-4 py-3 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20 cursor-pointer"
                   >
                     <ReceiptText className="h-4 w-4 text-[#facc15]" />
                     Lihat Foto Papan Menu Asli
@@ -139,17 +147,17 @@ export function FridayPromoAndCatering() {
           aria-modal="true"
           aria-label="Foto Papan Menu Asli"
           onClick={() => setShowBoardModal(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full rounded-3xl border-4 border-[#facc15] bg-[#7f0909] p-3 shadow-2xl"
+            className="relative max-w-3xl w-full rounded-3xl border-4 border-[#facc15] bg-[#7f0909] p-3 shadow-2xl animate-pop-in"
           >
             <button
               type="button"
               onClick={() => setShowBoardModal(false)}
               aria-label="Tutup foto menu"
-              className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#facc15] text-[#7f0909] shadow-lg cursor-pointer"
+              className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#facc15] text-[#7f0909] shadow-lg transition-transform duration-200 hover:scale-110 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>

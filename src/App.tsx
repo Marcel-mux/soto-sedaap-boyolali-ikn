@@ -23,7 +23,8 @@ export function App() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
 
@@ -34,16 +35,55 @@ export function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Smooth anchor navigation through Lenis
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const hash = target.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const el = document.querySelector(hash);
+      if (el instanceof HTMLElement) {
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -72, duration: 1.1 });
+      }
+    };
+    document.addEventListener('click', onAnchorClick);
+
     const ctx = gsap.context(() => {
+      // Staggered text reveals per section
       gsap.utils.toArray<HTMLElement>('section:not(#top)').forEach((sec) => {
-        gsap.from(sec, {
+        const textNodes = sec.querySelectorAll('[data-reveal-text]');
+        if (textNodes.length) {
+          gsap.from(textNodes, {
+            opacity: 0,
+            y: 26,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+      });
+
+      // Staggered 2.5D card grid pop-in
+      gsap.utils.toArray<HTMLElement>('[data-reveal-grid]').forEach((grid) => {
+        const cards = grid.querySelectorAll('[data-reveal-card]');
+        if (!cards.length) return;
+        gsap.from(cards, {
           opacity: 0,
-          y: 28,
-          duration: 0.7,
-          ease: 'power2.out',
+          y: 34,
+          scale: 0.94,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'back.out(1.25)',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: sec,
+            trigger: grid,
             start: 'top 86%',
             once: true,
           },
@@ -52,6 +92,7 @@ export function App() {
     });
 
     return () => {
+      document.removeEventListener('click', onAnchorClick);
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

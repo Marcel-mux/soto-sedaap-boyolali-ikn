@@ -55,9 +55,9 @@ export function OrderDock({
 
   return (
     <div className="fixed bottom-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-      <div className="mx-auto max-w-2xl pointer-events-auto">
+      <div className="mx-auto max-w-2xl pointer-events-auto animate-slide-dock">
         {isOpen && (
-          <div className="mb-3 rounded-3xl border-2 border-[#facc15] bg-[#fffdf7] p-5 shadow-[0_20px_48px_rgba(59,26,19,0.28)]">
+          <div className="mb-3 rounded-3xl border-2 border-[#facc15] bg-[#fffdf7] p-5 shadow-[0_20px_48px_rgba(59,26,19,0.28)] animate-pop-in">
             <div className="flex items-center justify-between border-b border-[#f3e4d0] pb-3">
               <div>
                 <h3 className="font-display text-lg font-bold text-[#7f0909]">
