@@ -27,15 +27,42 @@ export function Hero25D() {
         clearProps: 'transform,opacity',
       })
         .from(
-          '[data-hero-line]',
+          '[data-hero-word]',
           {
-            y: 34,
+            y: 42,
             opacity: 0,
+            scale: 0.78,
+            rotate: -6,
             duration: 0.72,
-            stagger: 0.1,
+            stagger: 0.09,
+            ease: 'back.out(2.1)',
             clearProps: 'transform,opacity',
           },
           '-=0.3'
+        )
+        .from(
+          '[data-hero-stamp]',
+          {
+            y: 26,
+            opacity: 0,
+            scale: 0.65,
+            rotate: -12,
+            duration: 0.9,
+            ease: 'elastic.out(1, 0.55)',
+            clearProps: 'transform,opacity',
+          },
+          '-=0.38'
+        )
+        .from(
+          '[data-hero-line]',
+          {
+            y: 24,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          '-=0.55'
         )
         .from(
           '[data-hero-copy]',
@@ -211,24 +238,44 @@ export function Hero25D() {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl leading-[1.03] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            <span
-              data-hero-line
-              className="block text-white drop-shadow-[0_4px_0_rgba(69,10,10,0.7)]"
-            >
-              Soto Sedaap Boyolali
+          <h1 className="font-display text-4xl leading-[1.06] font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <span className="flex flex-wrap gap-x-3 gap-y-1 text-white drop-shadow-[0_4px_0_rgba(69,10,10,0.72)]">
+              {['Soto', 'Sedaap', 'Boyolali'].map((word) => (
+                <span
+                  key={word}
+                  data-hero-word
+                  className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-105 hover:text-[#fef08a] cursor-default"
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
+            <span className="relative mt-2.5 inline-block" data-hero-stamp>
+              <span className="animate-cheerful-badge relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#fbbf24] px-4 py-1.5 text-[#7f0909] shadow-[0_6px_0_#b45309,0_14px_26px_rgba(69,10,10,0.35)]">
+                <span
+                  aria-hidden="true"
+                  className="animate-shine-sweep pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                />
+                <span className="relative z-10">Ibu Widodo</span>
+              </span>
+              <Sparkles
+                aria-hidden="true"
+                className="animate-twinkle-star pointer-events-none absolute -right-4 -top-3 h-6 w-6 text-[#fef08a] drop-shadow-[0_2px_6px_rgba(250,204,21,0.8)]"
+              />
+              <Sparkles
+                aria-hidden="true"
+                style={{ animationDelay: '1.1s' }}
+                className="animate-twinkle-star pointer-events-none absolute -left-3 -bottom-2 h-4 w-4 text-white drop-shadow-[0_2px_4px_rgba(255,255,255,0.7)]"
+              />
             </span>
             <span
               data-hero-line
-              className="mt-1 inline-block rounded-2xl bg-[#facc15] px-4 py-1 text-[#7f0909] shadow-[0_6px_0_#b45309] -rotate-1"
+              className="block mt-3 text-2xl sm:text-3xl lg:text-4xl text-[#fef08a] font-semibold"
             >
-              Ibu Widodo
-            </span>{' '}
-            <span
-              data-hero-line
-              className="block mt-2 text-2xl sm:text-3xl lg:text-4xl text-[#fef08a] font-semibold"
-            >
-              Kuah Bening Hangat, Rasa Nomor Satu!
+              Kuah Bening Hangat,{' '}
+              <span className="inline-block underline decoration-[#facc15] decoration-4 underline-offset-4">
+                Rasa Nomor Satu!
+              </span>
             </span>
           </h1>
 

@@ -225,6 +225,47 @@
   animation: slideUpDock 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes cheerfulBadge {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0px) scale(1);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-4px) scale(1.025);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%, 100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.2) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+.animate-cheerful-badge {
+  animation: cheerfulBadge 3.8s ease-in-out infinite;
+}
+
+.animate-shine-sweep {
+  animation: shineSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-twinkle-star {
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-reverse,
@@ -232,7 +273,10 @@
   .animate-spin-slow,
   .animate-fade-in,
   .animate-pop-in,
-  .animate-slide-dock {
+  .animate-slide-dock,
+  .animate-cheerful-badge,
+  .animate-shine-sweep,
+  .animate-twinkle-star {
     animation: none !important;
   }
 }
