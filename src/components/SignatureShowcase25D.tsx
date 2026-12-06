@@ -1,0 +1,154 @@
+import { Plus, Sparkles } from 'lucide-react';
+import { FULL_MENU, SIGNATURE_SHOWCASE } from '../data/outlet';
+import { Tilt25DCard } from './Tilt25DCard';
+
+interface SignatureShowcase25DProps {
+  quantities: Record<string, number>;
+  onAdd: (id: string) => void;
+}
+
+export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25DProps) {
+  return (
+    <section id="unggulan" className="relative bg-[#fff8ec] py-20 sm:py-24">
+      <div className="bg-dots-warm pointer-events-none absolute inset-0 opacity-75" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fee2e2] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#b91111] uppercase">
+              <Sparkles className="h-3.5 w-3.5" />
+              Menu Foto Asli & Unggulan
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#3b1a13] sm:text-5xl">
+              Racikan Klasik yang Bikin{' '}
+              <span className="inline-block rounded-xl bg-[#facc15] px-3 py-0.5 text-[#7f0909] shadow-[0_4px_0_#b45309]">
+                Balik Lagi
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm sm:text-base text-[#785549]">
+            Arahkan kursor ke tiap kartu untuk efek 2.5D. Klik tombol{' '}
+            <strong className="text-[#b91111]">+ Tambah</strong> untuk langsung menyusun pesanan WhatsApp.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {SIGNATURE_SHOWCASE.map((item) => {
+            const menuEntry = FULL_MENU.find((m) => m.id === item.id);
+            const qty = quantities[item.id] ?? 0;
+
+            return (
+              <Tilt25DCard
+                key={item.id}
+                maxTilt={10}
+                className={`rounded-3xl bg-gradient-to-br ${item.bgGradient} p-5 text-white card-25d-strong border-2 border-white/20`}
+              >
+                <div className="preserve-3d flex h-full flex-col justify-between gap-4">
+                  {/* Top Badge + Price */}
+                  <div className="depth-mid flex items-center justify-between gap-2">
+                    <span
+                      className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide shadow-sm ${item.pillColor}`}
+                    >
+                      {item.badge}
+                    </span>
+                    <span className="font-mono-tech rounded-full bg-black/30 px-2.5 py-1 text-xs font-semibold text-[#fde68a]">
+                      {item.priceRange}
+                    </span>
+                  </div>
+
+                  {/* Pop-out 2.5D Circular Dish Image */}
+                  <div className="depth-pop relative mx-auto my-2 flex h-44 w-44 items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-2 rounded-full border-2 border-dashed border-[#facc15]/55"
+                    />
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-40 w-40 rounded-full object-cover drop-shadow-[0_20px_24px_rgba(0,0,0,0.5)] ring-4 ring-[#fff8ec]/85 transition-transform duration-300"
+                    />
+                  </div>
+
+                  {/* Title & Copy */}
+                  <div className="depth-front space-y-1.5">
+                    <h3 className="font-display text-2xl font-bold leading-tight text-white">
+                      {item.title}
+                    </h3>
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#fde047]">
+                      {item.subtitle}
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed text-white/88">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Action */}
+                  <div className="depth-front pt-1">
+                    {menuEntry && (
+                      <button
+                        type="button"
+                        onClick={() => onAdd(menuEntry.id)}
+                        className="btn-3d-gold flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold cursor-pointer"
+                      >
+                        <Plus className="h-4 w-4" />
+                        <span>{qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </Tilt25DCard>
+            );
+          })}
+
+          {/* 8th Bonus Card: Tengkleng & Menu Lengkap CTA */}
+          <Tilt25DCard
+            maxTilt={8}
+            className="rounded-3xl bg-gradient-to-br from-[#facc15] via-[#fbbf24] to-[#f59e0b] p-5 text-[#3b1a13] card-25d-strong border-2 border-[#7f0909]/20"
+          >
+            <div className="preserve-3d flex h-full flex-col justify-between gap-4">
+              <div className="depth-mid flex items-center justify-between">
+                <span className="rounded-full bg-[#7f0909] px-3 py-1 text-[11px] font-extrabold text-[#facc15] uppercase">
+                  Menu Spesial
+                </span>
+                <span className="font-mono-tech rounded-full bg-[#7f0909]/15 px-2.5 py-1 text-xs font-bold text-[#7f0909]">
+                  Rp 50.000
+                </span>
+              </div>
+
+              <div className="depth-pop relative mx-auto my-2 flex h-44 w-44 items-center justify-center">
+                <div className="flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 border-dashed border-[#7f0909]/50 bg-[#fff8ec] p-4 text-center shadow-[0_18px_28px_rgba(127,9,9,0.22)]">
+                  <span className="text-4xl">🍖</span>
+                  <span className="mt-1 font-display text-lg font-bold text-[#7f0909]">
+                    Tengkleng
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#785549]">
+                    Khas Boyolali
+                  </span>
+                </div>
+              </div>
+
+              <div className="depth-front space-y-1.5">
+                <h3 className="font-display text-2xl font-bold text-[#7f0909]">
+                  Tengkleng & 19 Menu Lain
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#451a03]/90">
+                  Masih ada Tengkleng spesial, Sosis Solo, Tahu Bakso, Sate Cingur, Sate Ati Ampela, Sate Ayam, dan aneka minuman segar!
+                </p>
+              </div>
+
+              <div className="depth-front pt-1">
+                <a
+                  href="#daftar-menu"
+                  className="btn-3d-red flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold"
+                >
+                  Buka Daftar Lengkap ↓
+                </a>
+              </div>
+            </div>
+          </Tilt25DCard>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --brand-deep: #7f0909;
+  --brand-red: #b91111;
+  --brand-crimson: #e61919;
+  --brand-gold: #facc15;
+  --brand-amber: #f59e0b;
+  --brand-cream: #fff8ec;
+  --brand-paper: #fffdf7;
+  --brand-espresso: #3b1a13;
+  --brand-muted: #785549;
+  --brand-lime: #65a30d;
+  --brand-orange: #ea580c;
+  --brand-teal: #0d9488;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--brand-cream);
+    color: var(--brand-espresso);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--brand-cream);
+    color: var(--brand-espresso);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 2.5D Depth & Perspective Primitives */
+.stage-3d {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-back {
+  transform: translateZ(-36px);
+}
+
+.depth-mid {
+  transform: translateZ(26px);
+}
+
+.depth-front {
+  transform: translateZ(54px);
+}
+
+.depth-pop {
+  transform: translateZ(82px);
+}
+
+/* Tactile 3D Pill Buttons */
+.btn-3d-gold {
+  background: linear-gradient(180deg, #fde047 0%, #facc15 65%, #eab308 100%);
+  color: #451a03;
+  box-shadow: 0 5px 0 #b45309, 0 12px 24px rgba(180, 83, 9, 0.28);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-3d-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #b45309, 0 16px 28px rgba(180, 83, 9, 0.35);
+}
+
+.btn-3d-gold:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(180, 83, 9, 0.25);
+}
+
+.btn-3d-red {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 60%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #7f0909, 0 12px 24px rgba(127, 9, 9, 0.26);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-3d-red:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #7f0909, 0 16px 28px rgba(127, 9, 9, 0.34);
+}
+
+.btn-3d-red:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #7f0909, 0 4px 10px rgba(127, 9, 9, 0.24);
+}
+
+/* Tactile 2.5D Card Shadow */
+.card-25d {
+  box-shadow:
+    0 8px 0 rgba(127, 9, 9, 0.12),
+    0 18px 36px -12px rgba(59, 26, 19, 0.16);
+}
+
+.card-25d-strong {
+  box-shadow:
+    0 10px 0 rgba(127, 9, 9, 0.22),
+    0 24px 44px -12px rgba(127, 9, 9, 0.28);
+}
+
+/* Halftone & Culinary Pattern Accents */
+.bg-dots-warm {
+  background-image: radial-gradient(rgba(185, 17, 17, 0.12) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.bg-dots-gold {
+  background-image: radial-gradient(rgba(250, 204, 21, 0.24) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-2deg);
+  }
+}
+
+@keyframes marqueeTrack {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.4s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeTrack 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
