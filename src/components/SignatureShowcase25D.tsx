@@ -9,11 +9,18 @@ interface SignatureShowcase25DProps {
 }
 
 export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25DProps) {
-  const [poppedCard, setPoppedCard] = useState<Record<string, number>>({});
+  const [poppingIds, setPoppingIds] = useState<Record<string, boolean>>({});
   const [plusOneTick, setPlusOneTick] = useState<Record<string, number>>({});
 
   const triggerDishPop = (id: string) => {
-    setPoppedCard((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+    setPoppingIds((prev) => ({ ...prev, [id]: false }));
+    requestAnimationFrame(() => {
+      setPoppingIds((prev) => ({ ...prev, [id]: true }));
+    });
+  };
+
+  const clearDishPop = (id: string) => {
+    setPoppingIds((prev) => ({ ...prev, [id]: false }));
   };
 
   const handleAddWithEffect = (id: string, e: React.MouseEvent) => {
@@ -60,7 +67,7 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
           {SIGNATURE_SHOWCASE.map((item) => {
             const menuEntry = FULL_MENU.find((m) => m.id === item.id);
             const qty = quantities[item.id] ?? 0;
-            const popKey = poppedCard[item.id] ?? 0;
+            const isPopping = Boolean(poppingIds[item.id]);
             const plusKey = plusOneTick[item.id] ?? 0;
 
             return (
@@ -90,12 +97,12 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                         className="absolute inset-2 rounded-full border-2 border-dashed border-[#facc15]/55 transition-transform duration-700 ease-out group-hover:rotate-45"
                       />
                       <img
-                        key={`img-${popKey}`}
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
+                        onAnimationEnd={() => clearDishPop(item.id)}
                         className={`h-40 w-40 rounded-full object-cover drop-shadow-[0_20px_24px_rgba(0,0,0,0.5)] ring-4 ring-[#fff8ec]/85 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108 group-hover:-rotate-3 ${
-                          popKey > 0 ? 'animate-dish-pop' : ''
+                          isPopping ? 'animate-dish-pop' : ''
                         }`}
                       />
                       {plusKey > 0 && (
@@ -130,9 +137,7 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
                           className="btn-3d-gold flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold cursor-pointer"
                         >
                           <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
-                          <span key={`qty-${qty}`} className={qty > 0 ? 'animate-qty-bump inline-block' : ''}>
-                            {qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}
-                          </span>
+                          <span>{qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}</span>
                         </button>
                       )}
                     </div>
@@ -161,9 +166,9 @@ export function SignatureShowcase25D({ quantities, onAdd }: SignatureShowcase25D
 
                 <div className="depth-pop relative mx-auto my-2 flex h-44 w-44 items-center justify-center">
                   <div
-                    key={`tengkleng-${poppedCard['tengkleng-cta'] ?? 0}`}
+                    onAnimationEnd={() => clearDishPop('tengkleng-cta')}
                     className={`flex h-40 w-40 flex-col items-center justify-center rounded-full border-4 border-dashed border-[#7f0909]/50 bg-[#fff8ec] p-4 text-center shadow-[0_18px_28px_rgba(127,9,9,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:rotate-3 ${
-                      (poppedCard['tengkleng-cta'] ?? 0) > 0 ? 'animate-dish-pop' : ''
+                      poppingIds['tengkleng-cta'] ? 'animate-dish-pop' : ''
                     }`}
                   >
                     <span className="text-4xl">🍖</span>

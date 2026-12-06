@@ -1,10 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CalendarHeart, Gift, MessageCircle, PartyPopper, ReceiptText, Users, X } from 'lucide-react';
 import { OUTLET_INFO } from '../data/outlet';
 import { Tilt25DCard } from './Tilt25DCard';
 
 export function FridayPromoAndCatering() {
   const [showBoardModal, setShowBoardModal] = useState(false);
+
+  useEffect(() => {
+    if (!showBoardModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowBoardModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showBoardModal]);
 
   const cateringWaUrl = `https://wa.me/${OUTLET_INFO.whatsappNumber}?text=${encodeURIComponent(
     'Halo Soto Sedaap Boyolali Ibu Widodo (IKN Sepaku), saya ingin konsultasi/pesan Catering untuk acara di area IKN.'

@@ -59,10 +59,10 @@ function CategoryEmoji({ item }: { item: MenuItem }) {
 export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSectionProps) {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [query, setQuery] = useState('');
-  const [popTick, setPopTick] = useState<Record<string, number>>({});
+  const [poppingIds, setPoppingIds] = useState<Record<string, boolean>>({});
   const [plusTick, setPlusTick] = useState<Record<string, number>>({});
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const hasInteractedRef = useRef(false);
+  const hasSwitchedTabRef = useRef(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,8 +76,9 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
     });
   }, [activeTab, query]);
 
+  // Animate grid only on explicit tab change so search typing stays instantaneous
   useEffect(() => {
-    if (!hasInteractedRef.current) return;
+    if (!hasSwitchedTabRef.current) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !gridRef.current) return;
 
@@ -87,13 +88,13 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
     const ctx = gsap.context(() => {
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 18, scale: 0.96 },
+        { opacity: 0, y: 16, scale: 0.96 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.38,
-          stagger: 0.025,
+          duration: 0.36,
+          stagger: 0.022,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         }
@@ -101,10 +102,17 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
     }, gridRef);
 
     return () => ctx.revert();
-  }, [activeTab, query]);
+  }, [activeTab]);
 
   const triggerPop = (id: string) => {
-    setPopTick((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+    setPoppingIds((prev) => ({ ...prev, [id]: false }));
+    requestAnimationFrame(() => {
+      setPoppingIds((prev) => ({ ...prev, [id]: true }));
+    });
+  };
+
+  const clearPop = (id: string) => {
+    setPoppingIds((prev) => ({ ...prev, [id]: false }));
   };
 
   const handleAddItem = (id: string, e: React.MouseEvent) => {
@@ -149,7 +157,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                   key={tab.id}
                   type="button"
                   onClick={() => {
-                    hasInteractedRef.current = true;
+                    hasSwitchedTabRef.current = true;
                     setActiveTab(tab.id);
                   }}
                   className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer ${
@@ -170,10 +178,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
             <input
               type="text"
               value={query}
-              onChange={(e) => {
-                hasInteractedRef.current = true;
-                setQuery(e.target.value);
-              }}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari soto, sate, es teh..."
               aria-label="Cari menu"
               className="w-full rounded-2xl border-2 border-[#f3e4d0] bg-white py-2.5 pl-10 pr-4 text-sm font-medium text-[#3b1a13] placeholder:text-[#a8897d] transition-colors duration-200 focus:border-[#b91111] focus:outline-none"
@@ -190,7 +195,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
             <button
               type="button"
               onClick={() => {
-                hasInteractedRef.current = true;
+                hasSwitchedTabRef.current = true;
                 setQuery('');
                 setActiveTab('all');
               }}
@@ -208,7 +213,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
             {filtered.map((item) => {
               const accent = ACCENT_MAP[item.accentColor];
               const qty = quantities[item.id] ?? 0;
-              const pKey = popTick[item.id] ?? 0;
+              const isPopping = Boolean(poppingIds[item.id]);
               const plusKey = plusTick[item.id] ?? 0;
 
               return (
@@ -236,7 +241,10 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                       )}
 
                       {/* Dish Thumbnail or Colorful Emblem */}
-                      <div key={`thumb-${pKey}`} className={`depth-front shrink-0 ${pKey > 0 ? 'animate-dish-pop' : ''}`}>
+                      <div
+                        onAnimationEnd={() => clearPop(item.id)}
+                        className={`depth-front shrink-0 ${isPopping ? 'animate-dish-pop' : ''}`}
+                      >
                         {item.image ? (
                           <img
                             src={item.image}
@@ -297,10 +305,7 @@ export function FullMenuSection({ quantities, onAdd, onRemove }: FullMenuSection
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span
-                                key={`qty-${qty}`}
-                                className="animate-qty-bump min-w-[1.25rem] text-center font-mono-tech text-xs font-bold"
-                              >
+                              <span className="min-w-[1.25rem] text-center font-mono-tech text-xs font-bold">
                                 {qty}
                               </span>
                               <button

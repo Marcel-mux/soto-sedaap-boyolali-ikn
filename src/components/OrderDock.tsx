@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronUp, MessageCircle, ShoppingBag, Trash2, X } from 'lucide-react';
 import { FULL_MENU, OUTLET_INFO, formatRupiah } from '../data/outlet';
 
@@ -21,6 +21,23 @@ export function OrderDock({
 }: OrderDockProps) {
   const [diningType, setDiningType] = useState<'Dine-In' | 'Bungkus / Takeaway'>('Dine-In');
   const [customerNote, setCustomerNote] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onSetOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onSetOpen]);
+
+  const isFridayIkn = useMemo(() => {
+    const weekday = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Makassar',
+      weekday: 'short',
+    }).format(new Date());
+    return weekday === 'Fri';
+  }, []);
 
   const items = useMemo(
     () =>
@@ -147,6 +164,12 @@ export function OrderDock({
                 placeholder="Catatan tambahan (misal: sambal dipisah, tanpa seledri)..."
                 className="w-full rounded-xl border border-[#f3e4d0] bg-white px-3.5 py-2 text-xs text-[#3b1a13] placeholder:text-[#a8897d] focus:border-[#b91111] focus:outline-none"
               />
+
+              {isFridayIkn && diningType === 'Dine-In' && (
+                <div className="rounded-xl bg-[#ecfccb] px-3 py-2 text-[11px] font-bold text-[#365314]">
+                  🎉 Hari Jumat! Makan di tempat dapat FREE Es Teh Manis.
+                </div>
+              )}
             </div>
           </div>
         )}

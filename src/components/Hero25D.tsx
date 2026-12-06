@@ -101,14 +101,24 @@ export function Hero25D() {
         .from(
           '[data-hero-dish]',
           {
-            scale: 0.76,
             opacity: 0,
-            duration: 0.75,
+            duration: 0.55,
             stagger: 0.08,
-            ease: 'back.out(1.5)',
-            clearProps: 'opacity,scale',
+            ease: 'power2.out',
+            clearProps: 'opacity',
           },
           '-=0.75'
+        )
+        .from(
+          '[data-hero-dish-inner]',
+          {
+            scale: 0.74,
+            duration: 0.78,
+            stagger: 0.08,
+            ease: 'back.out(1.6)',
+            clearProps: 'transform',
+          },
+          '<'
         );
     }, sectionRef);
 
@@ -371,7 +381,7 @@ export function Hero25D() {
               style={{ transform: 'translate3d(0,0,30px)' }}
               className="absolute -left-2 top-2 sm:-left-6 sm:top-4 w-32 sm:w-44 cursor-pointer"
             >
-              <div className="animate-float-reverse">
+              <div data-hero-dish-inner className="animate-float-reverse">
                 <img
                   src="/images/dishes/soto-ayam.png"
                   alt="Soto Ayam Kampung Boyolali"
@@ -393,7 +403,7 @@ export function Hero25D() {
               style={{ transform: 'translate(-50%, -50%) translate3d(0,0,72px)' }}
               className="absolute left-1/2 top-1/2 w-56 sm:w-72 cursor-pointer"
             >
-              <div className="animate-float-slow">
+              <div data-hero-dish-inner className="animate-float-slow">
                 <img
                   src="/images/dishes/soto-sapi.png"
                   alt="Soto Sapi Spesial Boyolali Ibu Widodo"
@@ -412,7 +422,7 @@ export function Hero25D() {
               style={{ transform: 'translate3d(0,0,52px)' }}
               className="absolute -right-2 top-8 sm:-right-4 sm:top-10 w-24 sm:w-32 cursor-pointer"
             >
-              <div className="animate-float-slow">
+              <div data-hero-dish-inner className="animate-float-slow">
                 <img
                   src="/images/dishes/sate-paru.png"
                   alt="Sate Paru Sapi"
@@ -431,7 +441,7 @@ export function Hero25D() {
               style={{ transform: 'translate3d(0,0,88px)' }}
               className="absolute bottom-4 left-2 sm:bottom-6 sm:left-2 w-24 sm:w-30 cursor-pointer"
             >
-              <div className="animate-float-reverse">
+              <div data-hero-dish-inner className="animate-float-reverse">
                 <img
                   src="/images/dishes/sate-puyuh.png"
                   alt="Sate Telur Puyuh"
@@ -450,7 +460,7 @@ export function Hero25D() {
               style={{ transform: 'translate3d(0,0,96px)' }}
               className="absolute bottom-2 right-2 sm:bottom-4 sm:right-2 w-24 sm:w-30 cursor-pointer"
             >
-              <div className="animate-float-slow">
+              <div data-hero-dish-inner className="animate-float-slow">
                 <img
                   src="/images/dishes/gorengan.png"
                   alt="Gorengan Hangat"
@@ -466,14 +476,19 @@ export function Hero25D() {
                 layerRefs.current[7] = el;
               }}
               style={{ transform: 'translateX(-50%) rotate(-5deg) translate3d(0,0,116px)' }}
-              className="absolute left-1/2 -bottom-2 rounded-2xl border-2 border-[#fff8ec] bg-gradient-to-r from-[#facc15] to-[#fb923c] px-4 py-2 text-center shadow-[0_8px_0_#7f0909,0_16px_28px_rgba(0,0,0,0.35)]"
+              className="absolute left-1/2 -bottom-2"
             >
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#451a03] uppercase tracking-wider">
-                <Flame className="h-3.5 w-3.5 text-[#b91111]" />
-                Rasa Nomor Satu
-              </div>
-              <div className="font-display text-lg font-bold text-[#7f0909]">
-                Soto Hangat Rp 17rb
+              <div
+                data-hero-dish-inner
+                className="rounded-2xl border-2 border-[#fff8ec] bg-gradient-to-r from-[#facc15] to-[#fb923c] px-4 py-2 text-center shadow-[0_8px_0_#7f0909,0_16px_28px_rgba(0,0,0,0.35)]"
+              >
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#451a03] uppercase tracking-wider">
+                  <Flame className="h-3.5 w-3.5 text-[#b91111]" />
+                  Rasa Nomor Satu
+                </div>
+                <div className="font-display text-lg font-bold text-[#7f0909]">
+                  Soto Hangat Rp 17rb
+                </div>
               </div>
             </div>
           </div>

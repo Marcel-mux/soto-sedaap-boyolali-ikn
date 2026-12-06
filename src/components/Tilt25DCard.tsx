@@ -26,6 +26,7 @@ export function Tilt25DCard({
   const targetRef = useRef({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 50, opacity: 0 });
   const currentRef = useRef({ rx: 0, ry: 0, scale: 1, sx: 50, sy: 50, opacity: 0 });
   const rafRef = useRef<number | null>(null);
+  const timersRef = useRef<number[]>([]);
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const rippleIdRef = useRef(0);
 
@@ -92,15 +93,7 @@ export function Tilt25DCard({
     };
 
     const onDown = (e: PointerEvent) => {
-      const rect = node.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      const id = ++rippleIdRef.current;
-      setRipples((prev) => [...prev.slice(-2), { id, x, y }]);
-      setTimeout(() => {
-        setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 600);
-
+      if (e.pointerType !== 'mouse') return;
       targetRef.current = {
         ...targetRef.current,
         scale: 0.968,
@@ -133,6 +126,8 @@ export function Tilt25DCard({
     node.addEventListener('pointercancel', onLeave, { passive: true });
     node.addEventListener('pointerleave', onLeave, { passive: true });
 
+    const activeTimers = timersRef.current;
+
     return () => {
       node.removeEventListener('pointermove', onMove);
       node.removeEventListener('pointerdown', onDown);
@@ -140,14 +135,32 @@ export function Tilt25DCard({
       node.removeEventListener('pointercancel', onLeave);
       node.removeEventListener('pointerleave', onLeave);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      activeTimers.forEach((id) => window.clearTimeout(id));
     };
   }, [glowColor, maxTilt]);
+
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && cardRef.current) {
+      const rect = cardRef.current.getBoundingClientRect();
+      const isKeyboard = e.clientX === 0 && e.clientY === 0;
+      const x = isKeyboard ? 50 : ((e.clientX - rect.left) / rect.width) * 100;
+      const y = isKeyboard ? 50 : ((e.clientY - rect.top) / rect.height) * 100;
+      const id = ++rippleIdRef.current;
+      setRipples((prev) => [...prev.slice(-2), { id, x, y }]);
+      const tid = window.setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 600);
+      timersRef.current.push(tid);
+    }
+    onCardClick?.();
+  };
 
   return (
     <div className="stage-3d h-full">
       <div
         ref={cardRef}
-        onClick={onCardClick}
+        onClick={handleClick}
         className={`preserve-3d relative h-full will-change-transform transition-[box-shadow,border-color] duration-300 ease-out ${className}`}
       >
         <div

@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { OrderDock } from './components/OrderDock';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function App() {
   const [quantities, setQuantities] = useState<Record<string, number>>({});

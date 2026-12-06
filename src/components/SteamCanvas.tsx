@@ -23,9 +23,24 @@ export function SteamCanvas({ className = '' }: { className?: string }) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    let rafId = 0;
+    // Pre-render soft radial steam sprite once to avoid per-frame gradient allocations
+    const sprite = document.createElement('canvas');
+    sprite.width = 64;
+    sprite.height = 64;
+    const sCtx = sprite.getContext('2d');
+    if (sCtx) {
+      const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 248, 236, 1)');
+      grad.addColorStop(1, 'rgba(255, 248, 236, 0)');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, 64, 64);
+    }
+
+    let rafId: number | null = null;
     let width = 0;
     let height = 0;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
     const particles: Particle[] = [];
 
     const resize = () => {
@@ -40,7 +55,7 @@ export function SteamCanvas({ className = '' }: { className?: string }) {
 
     const seed = () => {
       particles.length = 0;
-      const count = width < 768 ? 22 : 40;
+      const count = width < 768 ? 18 : 34;
       for (let i = 0; i < count; i++) {
         const isSpice = i % 3 === 0;
         particles.push({
@@ -48,8 +63,8 @@ export function SteamCanvas({ className = '' }: { className?: string }) {
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * (isSpice ? 0.35 : 0.2),
           vy: -(isSpice ? 0.35 + Math.random() * 0.45 : 0.25 + Math.random() * 0.35),
-          radius: isSpice ? 1.5 + Math.random() * 2.5 : 14 + Math.random() * 26,
-          alpha: isSpice ? 0.25 + Math.random() * 0.45 : 0.03 + Math.random() * 0.055,
+          radius: isSpice ? 1.5 + Math.random() * 2.5 : 16 + Math.random() * 26,
+          alpha: isSpice ? 0.25 + Math.random() * 0.45 : 0.035 + Math.random() * 0.055,
           kind: isSpice ? 'spice' : 'steam',
           phase: Math.random() * Math.PI * 2,
         });
@@ -58,10 +73,14 @@ export function SteamCanvas({ className = '' }: { className?: string }) {
 
     resize();
     seed();
-    window.addEventListener('resize', resize);
 
     let time = 0;
     const tick = () => {
+      if (!isVisible || !isTabVisible) {
+        rafId = null;
+        return;
+      }
+
       time += 0.015;
       ctx.clearRect(0, 0, width, height);
 
@@ -77,28 +96,49 @@ export function SteamCanvas({ className = '' }: { className?: string }) {
         if (p.x > width + 50) p.x = -50;
 
         if (p.kind === 'steam') {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-          grad.addColorStop(0, `rgba(255, 248, 236, ${p.alpha})`);
-          grad.addColorStop(1, 'rgba(255, 248, 236, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = p.alpha;
+          ctx.drawImage(sprite, p.x - p.radius, p.y - p.radius, p.radius * 2, p.radius * 2);
         } else {
-          ctx.fillStyle = `rgba(250, 204, 21, ${p.alpha})`;
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fill();
         }
       }
+      ctx.globalAlpha = 1;
 
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startIfReady = () => {
+      if (isVisible && isTabVisible && rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry?.isIntersecting ?? true;
+        startIfReady();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(canvas);
+
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+      startIfReady();
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('resize', resize, { passive: true });
+    startIfReady();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
     };
   }, []);
